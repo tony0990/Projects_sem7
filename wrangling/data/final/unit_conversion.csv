@@ -1,0 +1,17 @@
+commodity,source_unit,currency,std_unit,factor,rows
+Bananas,Kg,EGP,EGP/kg,1.0,69
+Beef meat,Kg,EGP,EGP/kg,1.0,132
+Chicken,1 unit,EGP,EGP/unit,1.0,117
+Cottonseed oil,Liter,EGP,EGP/L,1.0,85
+Eggs,1 unit,EGP,EGP/unit,1.0,69
+Fish (Tilapia),Kg,EGP,EGP/kg,1.0,14
+Milk,Liter,EGP,EGP/L,1.0,118
+Onions,Kg,EGP,EGP/kg,1.0,57
+Oranges (Navel),Kg,EGP,EGP/kg,1.0,43
+Potatoes,Kg,EGP,EGP/kg,1.0,140
+Rice (packaged),Kg,EGP,EGP/kg,1.0,118
+Rice (unpackaged),Kg,EGP,EGP/kg,1.0,141
+Sugar,Kg,EGP,EGP/kg,1.0,141
+Tomatoes,Kg,EGP,EGP/kg,1.0,140
+Wheat,Kg,EGP,EGP/kg,1.0,69
+Wheat (flour),Kg,EGP,EGP/kg,1.0,141

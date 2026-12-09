@@ -1,0 +1,17 @@
+series_name,country,market,commodity,price_type,currency,unit,parse_ok,hard_case
+"Egypt, National Average, Bananas, Retail (EGP/Kg)",Egypt,National Average,Bananas,Retail,EGP,Kg,True,False
+"Egypt, National Average, Beef meat, Retail (EGP/Kg)",Egypt,National Average,Beef meat,Retail,EGP,Kg,True,False
+"Egypt, National Average, Chicken, Retail (EGP/1 unit)",Egypt,National Average,Chicken,Retail,EGP,1 unit,True,True
+"Egypt, National Average, Cottonseed oil, Retail (EGP/Liter)",Egypt,National Average,Cottonseed oil,Retail,EGP,Liter,True,False
+"Egypt, National Average, Eggs, Retail (EGP/1 unit)",Egypt,National Average,Eggs,Retail,EGP,1 unit,True,True
+"Egypt, National Average, Fish (Tilapia), Retail (EGP/Kg)",Egypt,National Average,Fish (Tilapia),Retail,EGP,Kg,True,True
+"Egypt, National Average, Milk, Retail (EGP/Liter)",Egypt,National Average,Milk,Retail,EGP,Liter,True,False
+"Egypt, National Average, Onions, Retail (EGP/Kg)",Egypt,National Average,Onions,Retail,EGP,Kg,True,False
+"Egypt, National Average, Oranges (Navel), Retail (EGP/Kg)",Egypt,National Average,Oranges (Navel),Retail,EGP,Kg,True,True
+"Egypt, National Average, Potatoes, Retail (EGP/Kg)",Egypt,National Average,Potatoes,Retail,EGP,Kg,True,False
+"Egypt, National Average, Rice (packaged), Retail (EGP/Kg)",Egypt,National Average,Rice (packaged),Retail,EGP,Kg,True,True
+"Egypt, National Average, Rice (unpackaged), Retail (EGP/Kg)",Egypt,National Average,Rice (unpackaged),Retail,EGP,Kg,True,True
+"Egypt, National Average, Sugar, Retail (EGP/Kg)",Egypt,National Average,Sugar,Retail,EGP,Kg,True,False
+"Egypt, National Average, Tomatoes, Retail (EGP/Kg)",Egypt,National Average,Tomatoes,Retail,EGP,Kg,True,False
+"Egypt, National Average, Wheat (flour), Retail (EGP/Kg)",Egypt,National Average,Wheat (flour),Retail,EGP,Kg,True,True
+"Egypt, National Average, Wheat, Retail (EGP/Kg)",Egypt,National Average,Wheat,Retail,EGP,Kg,True,False

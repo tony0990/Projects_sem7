@@ -7,6 +7,8 @@ paths:
   figures: reports/figures
   logs: logs
   manifest: data/raw/MANIFEST.csv
+  rejected: data/rejected
+  final: data/final
 
 http:
   timeout_s: 30          # every request gives up after this many seconds
@@ -28,3 +30,25 @@ worldbank:
     usd_egp: PA.NUS.FCRF            # Official exchange rate (EGP per US$, period average)
   date_range: "2010:2026"
   per_page: 10                      # small on purpose: the answer comes back over several pages
+
+# ---------------------------------------------------------------------------
+# Member 2 (scraping, text features, cleaning). Member 3: merge into the full config.
+# ---------------------------------------------------------------------------
+scrape:
+  # The brief's page "Subdivisions of Egypt". If the table is not on this URL, change it here only.
+  url: https://en.wikipedia.org/wiki/Subdivisions_of_Egypt
+  contact_email: "sandoahmed141@gmail.com"   # REQUIRED before the first live run (sent in the User-Agent)
+  min_pause_s: 1                            # never wait less than 1 s between requests to a host
+  cache_prefix: wikipedia_subdivisions      # raw file: data/raw/<prefix>_<YYYYMMDD>.html
+
+cleaning:
+  allowed_currency: EGP                     # prices in another currency are rejected (no FX rule)
+  iqr_factor: 1.5                           # is_extreme: outside [Q1 - k*IQR, Q3 + k*IQR] per commodity
+  fuzzy_threshold: 0.90                     # similarity >= this: accepted automatically
+  fuzzy_review_low: 0.75                    # between this and the threshold: a person reviews it
+  unit_rules:                               # source unit label -> [standard unit, multiply price by]
+    "Kg": ["kg", 1.0]
+    "100 Kg": ["kg", 0.01]
+    "Ton": ["kg", 0.001]
+    "Liter": ["L", 1.0]
+    "1 unit": ["unit", 1.0]

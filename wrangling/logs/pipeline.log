@@ -104,3 +104,62 @@
 2026-12-07T12:52:16Z INFO member1: integration_report.md and fig_merge_matches.png written
 2026-12-07T12:52:16Z INFO member1: row counts: [{'source': 'FAO FPMA prices', 'raw_rows': 1594, 'interim_rows': 1594}, {'source': 'World Bank API', 'raw_rows': 32, 'interim_rows': 16}, {'source': 'Wikipedia governorates (Member 2)', 'raw_rows': 0, 'interim_rows': 0}, {'source': 'Merged (prices + governorate + World Bank)', 'raw_rows': '', 'interim_rows': 1594}]
 2026-12-07T12:52:16Z INFO member1: member1 notebook finished: all 12 evidence files present
+2026-12-09T00:37:47Z INFO member2: member2 notebook start, SCRAPE=True
+2026-12-09T00:37:47Z INFO member2: Wikipedia page read from cache wikipedia_subdivisions_20261209.html (no request to the live site)
+2026-12-09T00:37:47Z INFO member2: governorates.csv: 27 rows from cache; 0 without a population
+2026-12-09T00:37:47Z INFO member2: read fao_prices.csv: 1594 rows
+2026-12-09T00:37:47Z INFO member2: clean parse_series_name      series_name  rows affected: 0
+2026-12-09T00:37:47Z INFO member2: clean missing_price          price        rows affected: 0
+2026-12-09T00:37:47Z INFO member2: clean non_positive_price     price        rows affected: 0
+2026-12-09T00:37:47Z INFO member2: clean missing_date           date         rows affected: 0
+2026-12-09T00:37:47Z INFO member2: clean normalize_place        market_norm  rows affected: 0
+2026-12-09T00:37:47Z INFO member2: clean fuzzy_match_market     market_norm  rows affected: 0
+2026-12-09T00:37:47Z INFO member2: clean reject_no_rule         unit         rows affected: 0
+2026-12-09T00:37:47Z INFO member2: clean convert_units          price_std    rows affected: 0
+2026-12-09T00:37:47Z INFO member2: clean deduplicate            row          rows affected: 0
+2026-12-09T00:37:47Z INFO member2: clean flag_extreme           is_extreme   rows affected: 54
+2026-12-09T00:37:47Z INFO member2: clean done: raw 1594 = clean 1594 + rejected 0
+2026-12-09T00:37:49Z INFO member2: figures written: fig_missing.png, fig_price_before_after.png
+2026-12-09T00:37:49Z INFO member2: missing_value_policy.md and row_counts_member2.md written
+2026-12-09T00:37:49Z INFO member2: readme_member2.md written
+2026-12-09T00:37:49Z INFO member2: member2 notebook finished: 20 evidence files present; pending: none
+2026-12-09T03:16:23Z INFO member1: member1 notebook start, DOWNLOAD=False SAMPLE=None
+2026-12-09T03:16:23Z INFO member1: FAO raw snapshot already saved; working offline from it
+2026-12-09T03:16:23Z INFO member1: World Bank raw pages already saved; working offline from them
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_catalog_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_08db7bb5_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_17177ca0_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_2c900c0c_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_2ff19185_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_3436eca6_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_3a3f076e_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_6b8e500a_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_7f51ebf1_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_835ac6b2_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_9eea3d84_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_adc06a33_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_b259603c_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_c24cdc43_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_d674c1f6_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_ec7666d0_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       fao_prices_f8ae2351_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       wb_inflation_pct_page1_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       wb_inflation_pct_page2_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       wb_usd_egp_page1_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       wb_usd_egp_page2_20261207.json
+2026-12-09T03:16:23Z INFO member1: hash check OK       wikipedia_subdivisions_20261209.html
+2026-12-09T03:16:23Z INFO member1: hash check passed for 22 raw files
+2026-12-09T03:16:24Z INFO member1: fao_prices.csv: 1594 rows, 16 series, 0 non-numeric prices
+2026-12-09T03:16:24Z INFO member1: World Bank inflation_pct: 0 empty values kept as missing []
+2026-12-09T03:16:24Z INFO member1: World Bank usd_egp: 0 empty values kept as missing []
+2026-12-09T03:16:24Z INFO member1: wb_indicators.csv: 16 rows (years 2010-2025) from 32 raw records
+2026-12-09T03:16:27Z INFO member1: profile FAO prices (fao_prices.csv): 1594 rows, 0 duplicate rows, 0 missing cells
+2026-12-09T03:16:27Z INFO member1: profile World Bank indicators (wb_indicators.csv): 16 rows, 0 duplicate rows, 0 missing cells
+2026-12-09T03:16:27Z INFO member1: profile Wikipedia governorates (governorates.csv): 27 rows, 0 duplicate rows, 0 missing cells
+2026-12-09T03:16:27Z INFO member1: data_quality_report.md written
+2026-12-09T03:16:27Z INFO member1: merge 1 market->governorate: rows 1594 -> 1594; markets 1: matched 0, national 1, unmatched 0 []
+2026-12-09T03:16:28Z INFO member1: merge 2 year->World Bank: rows 1594 -> 1594; rows both 1464, prices only 130, World Bank only 5; price years without WB data [2026]
+2026-12-09T03:16:28Z INFO member1: merged.csv: 1594 rows, 13 columns
+2026-12-09T03:16:28Z INFO member1: integration_report.md and fig_merge_matches.png written
+2026-12-09T03:16:28Z INFO member1: row counts: [{'source': 'FAO FPMA prices', 'raw_rows': 1594, 'interim_rows': 1594}, {'source': 'World Bank API', 'raw_rows': 32, 'interim_rows': 16}, {'source': 'Wikipedia governorates (Member 2)', 'raw_rows': 27, 'interim_rows': 27}, {'source': 'Merged (prices + governorate + World Bank)', 'raw_rows': '', 'interim_rows': 1594}]
+2026-12-09T03:16:28Z INFO member1: member1 notebook finished: all 12 evidence files present

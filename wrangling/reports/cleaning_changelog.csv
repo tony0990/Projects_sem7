@@ -1,0 +1,11 @@
+step,column,rule,rows_affected,before_example,after_example
+parse_series_name,series_name,"split into country, market, commodity, price_type, currency, unit",0,"Egypt, National Average, Bananas, Retail (EGP/Kg)","{'country': 'Egypt', 'market': 'National Average', 'commodity': 'Bananas', 'price_type': 'Retail', 'currency': 'EGP', 'unit': 'Kg'}"
+missing_price,price,"row with no numeric price is rejected, not filled",0,,
+non_positive_price,price,price <= 0 is rejected,0,,
+missing_date,date,row with no date cannot be placed in a month and is rejected,0,,
+normalize_place,market_norm,"lowercase, drop Al-/El-/Governorate, unify spellings (counts rows whose key differs from the lowercased name)",0,National Average,national average
+fuzzy_match_market,market_norm,similarity >= 0.9 (or reviewed 'accept') -> governorate key,0,,
+reject_no_rule,unit,unit not in unit_rules or currency != EGP,0,,
+convert_units,price_std,price_std = price x factor from unit_rules,0,n/a: every source unit already equals its standard unit,
+deduplicate,row,"same market_norm+commodity+price_type+date: keep the lowest row_id, reject the rest",0,,
+flag_extreme,is_extreme,"outside [Q1 - 1.5*IQR, Q3 + 1.5*IQR] per commodity + price_type; flagged only",54,10.78 EGP/L,is_extreme = True
