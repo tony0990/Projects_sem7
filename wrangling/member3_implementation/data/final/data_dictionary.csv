@@ -1,0 +1,10 @@
+column,type,unit,meaning,source
+month,string,YYYY-MM UTC month,Calendar month of source observation,FAO price date
+commodity,string,—,Food commodity name,FAO series name
+price_type,string,—,Retail or wholesale series; kept separate,FAO series name
+market,string,—,Market label from the source,FAO series name
+governorate,string,—,Matched governorate or national,Member 2 governorate mapping
+median_price,float,EGP per standard unit,Monthly median or configured mean of standardized prices,FAO FPMA
+yoy_pct,float,percent,Change from same series 12 calendar months earlier,FAO FPMA calculated
+inflation_pct,float,percent per year,World Bank annual consumer-price inflation,World Bank FP.CPI.TOTL.ZG
+usd_egp,float,EGP per US dollar,World Bank annual official exchange rate,World Bank PA.NUS.FCRF

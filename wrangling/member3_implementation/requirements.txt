@@ -1,0 +1,8 @@
+pandas==2.3.2
+requests==2.34.0
+matplotlib==3.10.9
+PyYAML==6.0.2
+ipykernel==7.3.0
+beautifulsoup4==4.15.0
+lxml==6.2.1
+pytest==7.4.4

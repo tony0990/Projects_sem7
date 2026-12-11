@@ -1,34 +1,82 @@
 # Egyptian Food Price Monitor — data wrangling
 
-Member 1's work (Roles 1 + 2: files, profiling, API and integration) is in **[`member1_wrangling.ipynb`](member1_wrangling.ipynb)**. Every section of that notebook says which of the six wrangling stages it belongs to and which plan task (M1-xx) it delivers.
+## 1. Question
 
-Run: `pip install -r requirements.txt`, open the notebook, *Run All*. It works offline from `data/raw/` (after checking every file against `data/raw/MANIFEST.csv`). Set `DOWNLOAD = True` to fetch new dated snapshots, or `SAMPLE = 10` for the examiner's 10-record download.
-
-Sections 1, 3, 5, 6, 7 and 8 are written by Members 2 and 3.
+How do monthly Egyptian food prices change relative to annual inflation and the EGP/USD exchange rate?
+The published dataset selects **Rice**, including packaged and unpackaged rice; context figures retain wheat flour and other commodities.
 
 ## 2. Sources
 
-Full scoring (reliability, readability, cleanliness, longevity), the reasons for each choice and the dead-source plan: [`reports/source_evaluation.md`](reports/source_evaluation.md).
+| Source | Contents | Defects / acquisition |
+|---|---|---|
+| FAO FPMA | 16 monthly Egyptian price series | Different units, missing months; saved public API snapshots |
+| World Bank | Annual inflation and EGP/USD, 2010–2025 | Paginated, nested values, unavailable recent year; cached API pages |
+| Wikipedia | 27 governorates and population | Footnotes, commas, spelling variants; Member 2's ethical cached scraper |
 
-| Source | What it contains | Main defects | How we get it |
-|---|---|---|---|
-| **FAO FPMA** Egypt domestic prices | 16 monthly retail price series (national averages), 2015-01 to 2026-10: wheat flour, wheat, rice, sugar, cottonseed oil, vegetables, meat, milk, eggs | one series per market × commodity × price type; different units (`Kg`, `Liter`, `1 unit`); 47 missing months inside 13 of the 16 series; 2 series stopped in 2022 | Public JSON API behind the FPMA tool. The tool's *Export* file is built in the browser and has no download URL, so it can't be fetched by code. See the source switch note in the source evaluation. |
-| **World Bank indicators API** | Egypt yearly inflation (`FP.CPI.TOTL.ZG`, %) and official exchange rate (`PA.NUS.FCRF`, EGP per US$), 2010–2025 | split over pages (2 pages per indicator at 10 per page); value nested in each record; latest year (2026) not published yet | Paged REST API with timeouts and retries; every page saved as raw JSON |
-| **Wikipedia** "Subdivisions of Egypt" (Member 2) | 27 governorates with population | footnote markers; populations with commas; names spelled differently from market names | Polite cached scraper (Member 2) |
+Reliability, cleanliness and fallback decisions: [`reports/source_evaluation.md`](reports/source_evaluation.md). Original detailed source and row-count descriptions: [`reports/readme_member1_original.md`](reports/readme_member1_original.md).
+
+## 3. How to run
+
+Python 3.10+; install with `python -m pip install -r requirements.txt`. No API keys are needed for the offline pipeline. From `wrangling/` run:
+
+```bash
+python -m src.pipeline
+```
+
+The command checks every raw hash, reads the saved FAO/World Bank/Wikipedia snapshots, calls Member 2's unchanged cleaning code, integrates, transforms, validates, generates six figures and publishes. No notebook or network connection is required. Original Member 1 and Member 2 files remain in place; regenerated upstream outputs are isolated in `data/interim/pipeline/` and `reports/pipeline/`.
+
+For Q4: `python -m src.pipeline --stage transform --aggregation mean` reruns transformation from saved merged data without publishing. `--stage validate`, `figures` and `publish` then use those saved settings; run the full command to restore median. Upstream stages `hash`, `ingest`, `clean` and `integrate` can also run separately. Download/sample procedures remain in the Member 1 notebook and are never invoked automatically.
 
 ## 4. Row counts
 
-Numbers come from the notebook ([`reports/row_counts_member1.md`](reports/row_counts_member1.md)), run on the 2026-12-07 snapshot.
+| Source / stage | Raw records | Clean rows | Rejected | Published role |
+|---|---:|---:|---:|---|
+| FAO prices | 1594 | 1594 | 0 | Observations aggregated below |
+| World Bank | 32 | 16 annual rows | 0 | Two annual indicators joined by year |
+| Wikipedia | 27 governorates | 27 | 0 | Market reference; national stays national |
+| Monthly Rice output | — | 259 | — | 259 contributing price observations |
+| Transformation scope exclusions | — | 1335 | — | Outside date window or Rice category; saved separately |
 
-| Source | Raw files | Raw rows | Interim file | Interim rows | Rejected rows | Final rows |
-|---|---|---|---|---|---|---|
-| FAO FPMA prices | 16 JSON (+ 1 catalog) | 1,594 datapoints | `fao_prices.csv` | 1,594 | *Member 2* | *Member 3* |
-| World Bank API | 4 JSON pages | 32 records (16 years × 2 indicators) | `wb_indicators.csv` | 16 (one per year) | 0 | joined by year |
-| Wikipedia governorates | *Member 2* | *Member 2* | `governorates.csv` | *Member 2* | *Member 2* | joined by market |
-| Merged | — | — | `merged.csv` | 1,594 | — | — |
+Raw FAO identities = cleaned identities + cleaning rejected identities. Cleaned identities = selected contributing identities + scope exclusions + invalid-date rejects. Monthly aggregation may combine observations, so final rows are reconciled through `data/final/food_prices_monthly_lineage.csv`, not an assumed one-to-one count. See `reports/validation_report.md` and `reports/pipeline/merge_counts.csv`. Current validation: **19/19 passed**.
 
-How they reconcile:
-- Each FAO raw datapoint is one row of `fao_prices.csv` (1,594 = 1,594, asserted in the notebook).
-- Each World Bank raw record is one cell of `wb_indicators.csv` (32 = 16 years × 2 indicators, asserted).
-- Merging never adds or loses price rows (1,594 before and after each merge, asserted). In the main merge, 1,464 price rows match a World Bank year. The other 130 rows are from 2026, which has no World Bank value yet; they are kept with the value missing. 5 World Bank years (2010–2014) have no prices. See [`reports/integration_report.md`](reports/integration_report.md).
-- Rule for the final table: **raw rows = final rows + rejected rows**. Members 2 and 3 fill in the rejected and final columns once cleaning and transformation run.
+## 5. Key cleaning decisions
+
+Member 2's full explanation is preserved in [`reports/readme_member2.md`](reports/readme_member2.md).
+
+1. Reject empty/non-positive prices with a reason; filling them would invent observations.
+2. Keep missing months as gaps; do not interpolate.
+3. Include price type in keys so retail and wholesale never mix.
+4. Use one configured unit per commodity; kg, litre and unit cannot be converted without evidence.
+5. Deduplicate by market, commodity, price type and date; keep the lowest row ID and retain rejected duplicates.
+6. Flag IQR extremes (factor 1.5) without deleting them; a high price is not automatically an error.
+7. Fuzzy scores at least 0.9 accept automatically; 0.75–0.9 require human review to avoid false locations.
+8. Keep national averages national; do not assign an invented governorate.
+
+## 6. Figures
+
+All six figures below are generated by the command with pandas plotting. Full-size images and findings are also in `reports/visualization_notes.md`. The original team figures are preserved under their existing names.
+
+<table>
+<tr><td><img src="reports/figures/fig_m3_wheat_rice.png" width="330" alt="fig_m3_wheat_rice.png"><br>400 monthly observations cover 3 wheat flour/rice series. Missing months remain gaps; this context chart uses all commodities before the Rice category filter.</td><td><img src="reports/figures/fig_m3_units_box.png" width="330" alt="fig_m3_units_box.png"><br>The box plots cover 16 commodities; 0/1594 retained prices change numerically under unit conversion. Commodities retain their configured kg, L or unit denominator and are not pooled across units.</td></tr>
+<tr><td><img src="reports/figures/fig_m3_yoy.png" width="330" alt="fig_m3_yoy.png"><br>For the actual latest month, 2026-10, Rice (unpackaged) has the highest YoY change at 2.6%; 2 commodities have a valid comparison.</td><td><img src="reports/figures/fig_m3_missing.png" width="330" alt="fig_m3_missing.png"><br>The largest raw missing share is 0.0%, compared with 0.0% after cleaning. Missing calendar months are absent observations and are reported separately, not counted as empty cells.</td></tr>
+<tr><td><img src="reports/figures/fig_m3_numeric_before_after.png" width="330" alt="fig_m3_numeric_before_after.png"><br>Wheat flour has 141 source prices and 141 retained prices. Source and standard units are both kg in this snapshot; extreme observations remain flagged rather than removed.</td><td><img src="reports/figures/fig_m3_merge_matches.png" width="330" alt="fig_m3_merge_matches.png"><br>1464 price rows match a World Bank year; 130 price rows have no indicator year, and 5 World Bank annual years have no prices. Right-only years are counted for diagnostics and not published as price rows.</td></tr>
+</table>
+
+## 7. Limitations
+
+- Saved data cover only source series and observed months. Gaps stay missing; no prices are invented. All current market series are national averages.
+- Annual World Bank values repeat within a year. 2026 values are unavailable in this snapshot and remain missing; this is checked against the saved reference.
+- Rice is the user-selected category, mapped explicitly in `config.yaml` to packaged and unpackaged rice. This setting is not presented as independent evidence of instructor approval.
+- The current source has one observation per monthly series, so switching median to mean changes no actual rows; synthetic tests demonstrate when they differ.
+- Prices per kg, litre and unit remain distinct; this dataset cannot infer household budgets, causes of price changes or local governorate prices.
+- Only public saved source data are processed; the offline command performs no login or live scraping. The monthly refresh and retry procedure is in `schedule.md`.
+
+## 8. Team roles
+
+| Member | Responsibilities | Files |
+|---|---|---|
+| 1 | Files, profiling, World Bank API, integration | `member1_wrangling.ipynb`; original reports retained; callable equivalents in `src/hash_check.py`, `ingest_files.py`, `ingest_api.py`, `integrate.py` |
+| 2 | Cached scraping, text, cleaning, unit conversions, rejected records | `member2_wrangling.ipynb`, unchanged `src/scrape.py`, `src/text_features.py`, `src/clean.py`, original tests and reports |
+| 3 | Config, shared UTC logs, dates, monthly transformation, validation, figures, orchestration, publishing | `src/transform.py`, `src/validate.py`, `src/plot_utils.py`, `src/pipeline.py`, `src/publish.py`, `src/logging_setup.py` |
+
+Member 3 defense questions are Q4 (median/mean) and Q6 (monthly chart and gaps). A final row joins to its contributing raw records through the lineage CSV, including raw filename, source ID and per-row cleaning audit reference. The original Member 1 README is retained in `reports/readme_member1_original.md`.

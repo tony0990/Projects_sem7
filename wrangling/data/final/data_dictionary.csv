@@ -1,0 +1,10 @@
+column,type,unit,meaning,source
+month,string,YYYY-MM (UTC),Calendar month of source observation,FAO price date
+commodity,string,not applicable,Source commodity within selected Rice category,FAO catalog
+price_type,string,not applicable,Retail and wholesale kept separate,FAO catalog
+market,string,not applicable,Source market label,FAO catalog
+governorate,string,not applicable,Matched governorate or national,Wikipedia and market mapping
+median_price,float,EGP/kg,Monthly median; column name retained for agreed schema,FAO standardized prices
+yoy_pct,float,%,Change from exactly twelve calendar months earlier; absent comparison is missing,"Monthly prices, calculated"
+inflation_pct,float,% per year,Annual inflation; repeated within the year,World Bank FP.CPI.TOTL.ZG
+usd_egp,float,EGP per USD,Annual official exchange rate; repeated within the year,World Bank PA.NUS.FCRF

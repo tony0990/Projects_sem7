@@ -1,0 +1,110 @@
+{
+  "paths": {
+    "raw": "data/raw",
+    "interim": "data/interim",
+    "reports": "reports",
+    "figures": "reports/figures",
+    "logs": "logs",
+    "manifest": "data/raw/MANIFEST.csv",
+    "rejected": "data/rejected",
+    "final": "data/final",
+    "pipeline_interim": "data/interim/pipeline",
+    "pipeline_reports": "reports/pipeline"
+  },
+  "http": {
+    "timeout_s": 30,
+    "retries": 4,
+    "backoff_s": 2,
+    "pause_s": 1,
+    "user_agent": "EgyptFoodPriceMonitor/0.1 (Data Wrangling course project)"
+  },
+  "fao": {
+    "catalog_url": "https://fpma.fao.org/giews/v4/global/price_module/api/v1/FpmaSerieDomestic/",
+    "prices_url": "https://fpma.fao.org/giews/v4/global/price_module/api/v1/FpmaSeriePrice/{uuid}/",
+    "country_iso3": "EGY"
+  },
+  "worldbank": {
+    "base_url": "https://api.worldbank.org/v2/country/EGY/indicator/{indicator}",
+    "indicators": {
+      "inflation_pct": "FP.CPI.TOTL.ZG",
+      "usd_egp": "PA.NUS.FCRF"
+    },
+    "date_range": "2010:2026",
+    "per_page": 10
+  },
+  "scrape": {
+    "url": "https://en.wikipedia.org/wiki/Subdivisions_of_Egypt",
+    "contact_email": "sandoahmed141@gmail.com",
+    "min_pause_s": 1,
+    "cache_prefix": "wikipedia_subdivisions"
+  },
+  "cleaning": {
+    "allowed_currency": "EGP",
+    "iqr_factor": 1.5,
+    "fuzzy_threshold": 0.9,
+    "fuzzy_review_low": 0.75,
+    "unit_rules": {
+      "Kg": [
+        "kg",
+        1.0
+      ],
+      "100 Kg": [
+        "kg",
+        0.01
+      ],
+      "Ton": [
+        "kg",
+        0.001
+      ],
+      "Liter": [
+        "L",
+        1.0
+      ],
+      "1 unit": [
+        "unit",
+        1.0
+      ]
+    }
+  },
+  "personal_twist": {
+    "type": "category",
+    "value": "Rice"
+  },
+  "commodity_categories": {
+    "Rice": [
+      "Rice (packaged)",
+      "Rice (unpackaged)"
+    ]
+  },
+  "transformation": {
+    "date_start": "2015-01-01",
+    "date_end": "2026-10-31",
+    "date_formats": [
+      "%Y-%m-%d"
+    ],
+    "aggregation": "median",
+    "yoy_min_pct": -100.0,
+    "yoy_max_pct": 1000.0
+  },
+  "commodity_standard_units": {
+    "Bananas": "EGP/kg",
+    "Beef meat": "EGP/kg",
+    "Chicken": "EGP/unit",
+    "Cottonseed oil": "EGP/L",
+    "Eggs": "EGP/unit",
+    "Fish (Tilapia)": "EGP/kg",
+    "Milk": "EGP/L",
+    "Onions": "EGP/kg",
+    "Oranges (Navel)": "EGP/kg",
+    "Potatoes": "EGP/kg",
+    "Rice (packaged)": "EGP/kg",
+    "Rice (unpackaged)": "EGP/kg",
+    "Sugar": "EGP/kg",
+    "Tomatoes": "EGP/kg",
+    "Wheat": "EGP/kg",
+    "Wheat (flour)": "EGP/kg"
+  },
+  "logging": {
+    "level": "INFO"
+  }
+}

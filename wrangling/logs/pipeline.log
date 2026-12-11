@@ -163,3 +163,96 @@
 2026-12-09T03:16:28Z INFO member1: integration_report.md and fig_merge_matches.png written
 2026-12-09T03:16:28Z INFO member1: row counts: [{'source': 'FAO FPMA prices', 'raw_rows': 1594, 'interim_rows': 1594}, {'source': 'World Bank API', 'raw_rows': 32, 'interim_rows': 16}, {'source': 'Wikipedia governorates (Member 2)', 'raw_rows': 27, 'interim_rows': 27}, {'source': 'Merged (prices + governorate + World Bank)', 'raw_rows': '', 'interim_rows': 1594}]
 2026-12-09T03:16:28Z INFO member1: member1 notebook finished: all 12 evidence files present
+2026-12-10T23:48:42Z INFO src.pipeline: pipeline start: all aggregation=median twist={'type': 'category', 'value': 'Rice'}
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_catalog_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_08db7bb5_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_17177ca0_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_2c900c0c_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_2ff19185_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_3436eca6_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_3a3f076e_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_6b8e500a_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_7f51ebf1_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_835ac6b2_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_9eea3d84_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_adc06a33_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_b259603c_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_c24cdc43_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_d674c1f6_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_ec7666d0_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK fao_prices_f8ae2351_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK wb_inflation_pct_page1_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK wb_inflation_pct_page2_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK wb_usd_egp_page1_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK wb_usd_egp_page2_20261207.json
+2026-12-10T23:48:42Z INFO src.hash_check: hash check OK wikipedia_subdivisions_20261209.html
+2026-12-10T23:48:42Z INFO src.hash_check: hash check passed for 22 raw files
+2026-12-10T23:48:42Z INFO src.ingest_files: cached ingestion: FAO=1594 governorates=27; no network requests
+2026-12-10T23:48:42Z INFO src.ingest_api: World Bank inflation_pct: checked all 2 saved pages
+2026-12-10T23:48:42Z INFO src.ingest_api: World Bank usd_egp: checked all 2 saved pages
+2026-12-10T23:48:42Z INFO member2: clean parse_series_name      series_name  rows affected: 0
+2026-12-10T23:48:42Z INFO member2: clean missing_price          price        rows affected: 0
+2026-12-10T23:48:42Z INFO member2: clean non_positive_price     price        rows affected: 0
+2026-12-10T23:48:42Z INFO member2: clean missing_date           date         rows affected: 0
+2026-12-10T23:48:42Z INFO member2: clean normalize_place        market_norm  rows affected: 0
+2026-12-10T23:48:42Z INFO member2: clean fuzzy_match_market     market_norm  rows affected: 0
+2026-12-10T23:48:42Z INFO member2: clean reject_no_rule         unit         rows affected: 0
+2026-12-10T23:48:42Z INFO member2: clean convert_units          price_std    rows affected: 0
+2026-12-10T23:48:42Z INFO member2: clean deduplicate            row          rows affected: 0
+2026-12-10T23:48:42Z INFO member2: clean flag_extreme           is_extreme   rows affected: 54
+2026-12-10T23:48:42Z INFO member2: clean done: raw 1594 = clean 1594 + rejected 0
+2026-12-10T23:48:42Z INFO src.integrate: merge market -> governorate: 1594 -> 1594; both=0 left_only=1594 right_only=27
+2026-12-10T23:48:42Z INFO src.integrate: merge year -> World Bank (main): 1594 -> 1594; both=1464 left_only=130 right_only=5
+2026-12-10T23:48:42Z INFO src.transform: transform median: source=1594 monthly=259 date_rejects=0 scope_exclusions=1335
+2026-12-10T23:48:42Z INFO src.transform: transform median: source=1594 monthly=1594 date_rejects=0 scope_exclusions=0
+2026-12-10T23:48:43Z INFO src.pipeline: validation: 19/19 passed
+2026-12-10T23:48:44Z INFO src.pipeline: pipeline complete: 259 final rows, six figures; upstream owner files preserved
+2026-12-10T23:52:12Z INFO __main__: pipeline start: all aggregation=median twist={'type': 'category', 'value': 'Rice'}
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_catalog_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_08db7bb5_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_17177ca0_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_2c900c0c_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_2ff19185_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_3436eca6_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_3a3f076e_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_6b8e500a_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_7f51ebf1_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_835ac6b2_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_9eea3d84_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_adc06a33_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_b259603c_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_c24cdc43_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_d674c1f6_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_ec7666d0_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK fao_prices_f8ae2351_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK wb_inflation_pct_page1_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK wb_inflation_pct_page2_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK wb_usd_egp_page1_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK wb_usd_egp_page2_20261207.json
+2026-12-10T23:52:12Z INFO src.hash_check: hash check OK wikipedia_subdivisions_20261209.html
+2026-12-10T23:52:12Z INFO src.hash_check: hash check passed for 22 raw files
+2026-12-10T23:52:12Z INFO src.ingest_files: cached ingestion: FAO=1594 governorates=27; no network requests
+2026-12-10T23:52:12Z INFO src.ingest_api: World Bank inflation_pct: checked all 2 saved pages
+2026-12-10T23:52:12Z INFO src.ingest_api: World Bank usd_egp: checked all 2 saved pages
+2026-12-10T23:52:12Z INFO member2: clean parse_series_name      series_name  rows affected: 0
+2026-12-10T23:52:12Z INFO member2: clean missing_price          price        rows affected: 0
+2026-12-10T23:52:12Z INFO member2: clean non_positive_price     price        rows affected: 0
+2026-12-10T23:52:12Z INFO member2: clean missing_date           date         rows affected: 0
+2026-12-10T23:52:12Z INFO member2: clean normalize_place        market_norm  rows affected: 0
+2026-12-10T23:52:12Z INFO member2: clean fuzzy_match_market     market_norm  rows affected: 0
+2026-12-10T23:52:12Z INFO member2: clean reject_no_rule         unit         rows affected: 0
+2026-12-10T23:52:12Z INFO member2: clean convert_units          price_std    rows affected: 0
+2026-12-10T23:52:12Z INFO member2: clean deduplicate            row          rows affected: 0
+2026-12-10T23:52:12Z INFO member2: clean flag_extreme           is_extreme   rows affected: 54
+2026-12-10T23:52:12Z INFO member2: clean done: raw 1594 = clean 1594 + rejected 0
+2026-12-10T23:52:12Z INFO src.integrate: merge market -> governorate: 1594 -> 1594; both=0 left_only=1594 right_only=27
+2026-12-10T23:52:12Z INFO src.integrate: merge year -> World Bank (main): 1594 -> 1594; both=1464 left_only=130 right_only=5
+2026-12-10T23:52:12Z INFO src.transform: transform median: source=1594 monthly=259 date_rejects=0 scope_exclusions=1335
+2026-12-10T23:52:12Z INFO src.transform: transform median: source=1594 monthly=1594 date_rejects=0 scope_exclusions=0
+2026-12-10T23:52:12Z INFO __main__: validation: 19/19 passed
+2026-12-10T23:52:13Z INFO __main__: pipeline complete: 259 final rows, six figures; upstream owner files preserved
+2026-12-10T23:52:59Z INFO __main__: pipeline start: figures aggregation=median twist={'type': 'category', 'value': 'Rice'}
+2026-12-10T23:52:59Z INFO __main__: validation: 19/19 passed
+2026-12-10T23:53:01Z INFO __main__: pipeline start: publish aggregation=median twist={'type': 'category', 'value': 'Rice'}
+2026-12-10T23:53:01Z INFO __main__: validation: 19/19 passed
+2026-12-10T23:53:01Z INFO __main__: pipeline complete: 259 final rows, six figures; upstream owner files preserved

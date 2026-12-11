@@ -1,4 +1,4 @@
-# Settings read by member1_wrangling.ipynb.
+# Shared settings; existing Member 1 and Member 2 keys are preserved.
 # Member 3 owns the full config (twist, date window, thresholds); keep these keys when extending it.
 paths:
   raw: data/raw
@@ -9,6 +9,8 @@ paths:
   manifest: data/raw/MANIFEST.csv
   rejected: data/rejected
   final: data/final
+  pipeline_interim: data/interim/pipeline
+  pipeline_reports: reports/pipeline
 
 http:
   timeout_s: 30          # every request gives up after this many seconds
@@ -52,3 +54,39 @@ cleaning:
     "Ton": ["kg", 0.001]
     "Liter": ["L", 1.0]
     "1 unit": ["unit", 1.0]
+
+# Rice is the user's chosen category; match these exact source names.
+personal_twist:
+  type: category
+  value: Rice
+commodity_categories:
+  Rice: ["Rice (packaged)", "Rice (unpackaged)"]
+
+transformation:
+  date_start: "2015-01-01"
+  date_end: "2026-10-31"
+  date_formats: ["%Y-%m-%d"]
+  aggregation: median
+  yoy_min_pct: -100.0
+  yoy_max_pct: 1000.0
+
+commodity_standard_units:
+  Bananas: EGP/kg
+  Beef meat: EGP/kg
+  Chicken: EGP/unit
+  Cottonseed oil: EGP/L
+  Eggs: EGP/unit
+  Fish (Tilapia): EGP/kg
+  Milk: EGP/L
+  Onions: EGP/kg
+  Oranges (Navel): EGP/kg
+  Potatoes: EGP/kg
+  Rice (packaged): EGP/kg
+  Rice (unpackaged): EGP/kg
+  Sugar: EGP/kg
+  Tomatoes: EGP/kg
+  Wheat: EGP/kg
+  Wheat (flour): EGP/kg
+
+logging:
+  level: INFO
