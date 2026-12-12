@@ -23,9 +23,11 @@ Python 3.10+; install with `python -m pip install -r requirements.txt`. No API k
 python -m src.pipeline
 ```
 
-The command checks every raw hash, reads the saved FAO/World Bank/Wikipedia snapshots, calls Member 2's unchanged cleaning code, integrates, transforms, validates, generates six figures and publishes. No notebook or network connection is required. Original Member 1 and Member 2 files remain in place; regenerated upstream outputs are isolated in `data/interim/pipeline/` and `reports/pipeline/`.
+The command checks every raw hash, reads the saved FAO/World Bank/Wikipedia snapshots, calls Member 2's unchanged cleaning code, integrates, transforms, validates, generates six figures and publishes. No notebook or network connection is required; [`project_workflow.ipynb`](project_workflow.ipynb) walks through every stage with its code, outputs and the defense answers. Original Member 1 and Member 2 files remain in place; regenerated upstream outputs are isolated in `data/interim/pipeline/` and `reports/pipeline/`.
 
-For Q4: `python -m src.pipeline --stage transform --aggregation mean` reruns transformation from saved merged data without publishing. `--stage validate`, `figures` and `publish` then use those saved settings; run the full command to restore median. Upstream stages `hash`, `ingest`, `clean` and `integrate` can also run separately. Download/sample procedures remain in the Member 1 notebook and are never invoked automatically.
+For Q4: `python -m src.pipeline --stage transform --aggregation mean` reruns transformation from saved merged data without publishing. `--stage validate`, `figures` and `publish` then use those saved settings; run the full command to restore median. Upstream stages `hash`, `ingest`, `clean` and `integrate` can also run separately.
+
+Downloads are never run by the default command. With internet access, `python -m src.pipeline --stage download` fetches new dated FAO and World Bank snapshots (timeouts, retries, every API page) and registers them in `data/raw/MANIFEST.csv`; Wikipedia is fetched once by `python -m src.scrape`. For the examiner's 10-record sample, `python -m src.pipeline --sample 10` runs only the download step into `data/raw/sample/`, which the pipeline never reads.
 
 ## 4. Row counts
 

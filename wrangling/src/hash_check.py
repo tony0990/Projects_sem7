@@ -24,6 +24,17 @@ def hash_check(raw_dir, manifest_path):
     return manifest
 
 
+def save_raw(response, path):
+    """Write a download byte for byte. An existing raw file is never overwritten (raw is sacred)."""
+    path = Path(path)
+    if path.exists():
+        log.info('raw file exists, kept untouched: %s', path.name)
+        return path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(response.content)
+    return path
+
+
 def latest_raw(manifest, raw_dir, prefix):
     names = sorted(n for n in manifest['file'] if n.startswith(prefix))
     if not names:

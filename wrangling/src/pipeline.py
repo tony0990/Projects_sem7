@@ -10,8 +10,8 @@ import yaml
 
 from src.clean import clean
 from src.hash_check import hash_check
-from src.ingest_api import ingest_api
-from src.ingest_files import ingest_files
+from src.ingest_api import fetch_wb, ingest_api
+from src.ingest_files import fetch_fao, ingest_files
 from src.integrate import integrate
 from src.logging_setup import configure_logging
 from src.plot_utils import build_figures, save_visualization_notes
@@ -117,8 +117,11 @@ def run_validation(cfg, paths):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stage', choices=['all', 'hash', 'ingest', 'clean', 'integrate', 'transform', 'validate', 'figures', 'publish'], default='all')
+    parser.add_argument('--stage', choices=['all', 'download', 'hash', 'ingest', 'clean', 'integrate', 'transform', 'validate', 'figures', 'publish'], default='all',
+                        help='download = fetch new dated FAO and World Bank snapshots (needs internet); every other stage is offline')
     parser.add_argument('--aggregation', choices=['median', 'mean'])
+    parser.add_argument('--sample', type=int, metavar='N',
+                        help="examiner's sample: run only the download step on N records into data/raw/sample/, then stop")
     args = parser.parse_args(argv)
     cfg = yaml.safe_load((ROOT / 'config.yaml').read_text(encoding='utf-8'))
     paths = {key: (ROOT / value).resolve() for key, value in cfg['paths'].items()}
@@ -132,6 +135,14 @@ def main(argv=None):
         if args.aggregation:
             cfg['transformation']['aggregation'] = args.aggregation
         log.info('pipeline start: %s aggregation=%s twist=%s', args.stage, cfg['transformation']['aggregation'], cfg['personal_twist'])
+        if args.sample is not None or args.stage == 'download':
+            if args.sample is not None and args.sample < 1:
+                raise ValueError('--sample needs a positive number of records')
+            n_fao = fetch_fao(cfg, paths['raw'], paths['manifest'], sample=args.sample)
+            n_wb = fetch_wb(cfg, paths['raw'], paths['manifest'], sample=args.sample)
+            log.info('download done: %d FAO series, %d World Bank records%s', n_fao, n_wb,
+                     ' (sample in data/raw/sample, not in the manifest)' if args.sample else '')
+            return 0
         if args.stage == 'hash':
             hash_check(paths['raw'], paths['manifest'])
             return 0
