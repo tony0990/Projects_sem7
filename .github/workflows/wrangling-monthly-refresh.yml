@@ -1,0 +1,90 @@
+# Monthly refresh of the Egyptian Food Price Monitor (wrangling/).
+# Downloads new dated FAO and World Bank snapshots, moves the date window to the last complete month,
+# runs the whole pipeline (raw hash check + 19 validation checks) and the tests, and commits the result
+# only if every step passed. A failed run commits nothing and opens (or updates) an issue instead.
+name: Monthly data refresh
+
+on:
+  schedule:
+    - cron: '0 6 5 * *'     # 06:00 UTC on day 5 of every month (FAO publishes the previous month by then)
+  workflow_dispatch:         # "Run workflow" button on the Actions tab, for a manual refresh
+
+permissions:
+  contents: write            # commit the new snapshot
+  issues: write              # open an issue when the refresh fails
+
+concurrency:
+  group: wrangling-monthly-refresh
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: wrangling
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+          cache-dependency-path: wrangling/requirements.txt
+
+      - name: Install the pinned requirements
+        run: python -m pip install -r requirements.txt
+
+      # Each request already has a 30 s timeout and 4 tries. The World Bank API is sometimes slow for
+      # minutes, so the whole step is retried up to 3 times, 5 minutes apart. Re-running is safe:
+      # files already saved today are kept, and the manifest never lists a file twice.
+      - name: Download new FAO and World Bank snapshots
+        run: |
+          for attempt in 1 2 3; do
+            python -m src.pipeline --stage download && exit 0
+            echo "download attempt $attempt failed"
+            [ "$attempt" -lt 3 ] && sleep 300
+          done
+          exit 1
+
+      - name: Move the date window to the last complete month
+        run: |
+          END=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%F)
+          sed -i -E "s/^(  date_end: )\"[0-9-]+\"/\1\"$END\"/" config.yaml
+          grep -q "date_end: \"$END\"" config.yaml
+          echo "date window now ends on $END"
+
+      - name: Run the pipeline (hash check, cleaning, joins, 19 validation checks, publishing)
+        run: python -m src.pipeline
+
+      - name: Run the tests
+        run: python -m pytest -q
+
+      - name: Commit the new snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config.yaml data reports logs README.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed; no commit."
+            exit 0
+          fi
+          git commit -m "Monthly data refresh $(date -u +%Y-%m)"
+          git push
+
+      - name: Open an issue when the refresh fails
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Monthly data refresh failed"
+          BODY="The monthly refresh failed on $(date -u +%F) and committed nothing; the last published dataset is unchanged. See the failed step in $RUN_URL. Fix the cause, then run the workflow again from the Actions tab (Monthly data refresh, Run workflow)."
+          N=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+          fi

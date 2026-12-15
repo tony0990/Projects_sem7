@@ -37,6 +37,8 @@ def publish(root, paths, cfg, monthly, report, findings, raw, clean, wb, gov, li
 | Transformation scope exclusions | — | {len(exclusions)} | — | Outside date window or Rice category; saved separately |'''
     text = f'''# Egyptian Food Price Monitor — data wrangling
 
+[![Monthly data refresh](https://github.com/tony0990/Projects_sem7/actions/workflows/wrangling-monthly-refresh.yml/badge.svg)](https://github.com/tony0990/Projects_sem7/actions/workflows/wrangling-monthly-refresh.yml)
+
 ## 1. Question
 
 How do monthly Egyptian food prices change relative to annual inflation and the EGP/USD exchange rate?
@@ -60,11 +62,13 @@ Python 3.10+; install with `python -m pip install -r requirements.txt`. No API k
 python -m src.pipeline
 ```
 
-The command checks every raw hash, reads the saved FAO/World Bank/Wikipedia snapshots, calls Member 2's unchanged cleaning code, integrates, transforms, validates, generates six figures and publishes. No notebook or network connection is required; [`project_workflow.ipynb`](project_workflow.ipynb) walks through every stage with its code, outputs and the defense answers. Original Member 1 and Member 2 files remain in place; regenerated upstream outputs are isolated in `data/interim/pipeline/` and `reports/pipeline/`.
+The command checks every raw hash, reads the saved FAO/World Bank/Wikipedia snapshots, calls Member 2's unchanged cleaning code, integrates, transforms, validates, generates six figures and publishes. No notebook or network connection is required; [`revision/project_workflow.ipynb`](revision/project_workflow.ipynb) walks through every stage with its code, outputs and the defense answers (also as [Markdown](revision/project_workflow.md) and [PDF](revision/project_workflow.pdf)). Original Member 1 and Member 2 files remain in place; regenerated upstream outputs are isolated in `data/interim/pipeline/` and `reports/pipeline/`.
 
 For Q4: `python -m src.pipeline --stage transform --aggregation mean` reruns transformation from saved merged data without publishing. `--stage validate`, `figures` and `publish` then use those saved settings; run the full command to restore median. Upstream stages `hash`, `ingest`, `clean` and `integrate` can also run separately.
 
 Downloads are never run by the default command. With internet access, `python -m src.pipeline --stage download` fetches new dated FAO and World Bank snapshots (timeouts, retries, every API page) and registers them in `data/raw/MANIFEST.csv`; Wikipedia is fetched once by `python -m src.scrape`. For the examiner's 10-record sample, `python -m src.pipeline --sample 10` runs only the download step into `data/raw/sample/`, which the pipeline never reads.
+
+**Automatic monthly refresh.** The GitHub Actions workflow [`.github/workflows/wrangling-monthly-refresh.yml`](../.github/workflows/wrangling-monthly-refresh.yml) runs on day 5 of every month (and on demand from the Actions tab): it downloads new FAO and World Bank snapshots, moves the date window to the last complete month, runs this pipeline and the tests, and commits the new snapshot only if every hash and validation check passed. A failed run commits nothing and opens an issue. The badge at the top shows the last result; details in [`schedule.md`](schedule.md).
 
 ## 4. Row counts
 

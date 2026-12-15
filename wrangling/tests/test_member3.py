@@ -21,6 +21,9 @@ from src.validate import validate
 
 REPO = Path(__file__).resolve().parents[1]
 CFG = yaml.safe_load((REPO / 'config.yaml').read_text(encoding='utf-8'))
+# The counts below (259 rows) belong to the December 2026 snapshot; the monthly refresh adds newer raw files,
+# so the offline build is pinned to the snapshot files dated up to this day.
+REFERENCE_SNAPSHOT = '20261209'
 
 
 def test_dates_rejected_and_logged_and_calendar_yoy_handles_gaps(caplog):
@@ -58,6 +61,9 @@ def test_rice_category_keeps_both_variants_and_accounts_for_exclusions():
 def built_project(tmp_path_factory):
     root = tmp_path_factory.mktemp('fresh_offline')
     shutil.copytree(REPO / 'data/raw', root / 'data/raw')
+    manifest = pd.read_csv(root / 'data/raw/MANIFEST.csv', dtype=str)
+    stamp = manifest['file'].str.extract(r'_(\d{8})\.\w+$')[0]
+    manifest[stamp <= REFERENCE_SNAPSHOT].to_csv(root / 'data/raw/MANIFEST.csv', index=False)
     shutil.copy2(REPO / 'config.yaml', root / 'config.yaml')
     (root / 'reports').mkdir()
     for name in ['readme_member1_original.md', 'readme_member2.md']:
